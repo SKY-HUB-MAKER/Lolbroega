@@ -1,0 +1,198 @@
+-- USE AT YOUR OWN RISK
+local P,U,C,T,LT,TS,HS,RS=game:GetService("Players"),game:GetService("UserInputService"),game:GetService("CoreGui"),game:GetService("TweenService"),game:GetService("Lighting"),game:GetService("TeleportService"),game:GetService("HttpService"),game:GetService("RunService")
+local L,G,Cam=P.LocalPlayer,P.LocalPlayer:WaitForChild("PlayerGui"),workspace.CurrentCamera
+local SF,HF="SH_SavedScript.txt","SH_History.json"
+local ACC=Color3.fromRGB(90,180,255) local SKY="rbxthumb://type=Asset&id=4462186698&w=420&h=420"
+local CLOUDS="rbxthumb://type=Asset&id=175644681&w=420&h=420"
+local function rf(f)local s pcall(function()if isfile and isfile(f)then s=readfile(f)elseif syn and syn.isfile and syn.isfile(f)then s=syn.readfile(f)end end)return s end
+local function wf(f,c)pcall(function()if writefile then writefile(f,c)elseif syn and syn.writefile then syn.writefile(f,c)end end)end
+
+local function loadHub()
+    local fV,fr,lc=0,0,os.clock() RS.RenderStepped:Connect(function()fr=fr+1 local n=os.clock()if n-lc>=.5 then fV=math.floor(fr/(n-lc)+.5)fr=0 lc=n end end)
+    local sg=Instance.new("ScreenGui")sg.Name="SkyHubs"sg.ResetOnSpawn=false if not pcall(function()sg.Parent=C end)then sg.Parent=G end
+    
+    local mf=Instance.new("ImageLabel",sg) mf.Size=UDim2.new(0,650,0,320) mf.Position=UDim2.new(.5,-325,.5,-160) mf.BackgroundColor3=Color3.fromRGB(15,15,20) mf.BorderSizePixel=0 mf.Image=CLOUDS mf.ScaleType=Enum.ScaleType.Crop mf.Active=true mf.Draggable=true mf.ClipsDescendants=true
+    Instance.new("UICorner",mf).CornerRadius=UDim.new(0,10) Instance.new("UIStroke",mf).Color=ACC
+    
+    local top=Instance.new("Frame",mf) top.Size=UDim2.new(1,0,0,35) top.BackgroundColor3=Color3.fromRGB(20,20,25) top.BackgroundTransparency=0.25 top.BorderSizePixel=0 Instance.new("UICorner",top).CornerRadius=UDim.new(0,10)
+    local tl=Instance.new("TextLabel",top) tl.Size=UDim2.new(0,100,1,0) tl.Position=UDim2.new(0,15,0,0) tl.BackgroundTransparency=1 tl.Text="SKY HUBS" tl.TextColor3=ACC tl.Font=Enum.Font.GothamBold tl.TextSize=14 tl.TextXAlignment=Enum.TextXAlignment.Left
+    local dl=Instance.new("TextLabel",top) dl.Size=UDim2.new(0,260,1,0) dl.Position=UDim2.new(0,110,0,0) dl.BackgroundTransparency=1 dl.Text="use at your own risk" dl.TextColor3=ACC dl.Font=Enum.Font.GothamBold dl.TextSize=11 dl.TextXAlignment=Enum.TextXAlignment.Left
+    local fL=Instance.new("TextLabel",top) fL.Size=UDim2.new(0,60,1,0) fL.Position=UDim2.new(1,-100,0,0) fL.BackgroundTransparency=1 fL.TextColor3=Color3.fromRGB(120,255,120) fL.Font=Enum.Font.Code fL.TextSize=11 fL.TextXAlignment=Enum.TextXAlignment.Right RS.RenderStepped:Connect(function()fL.Text="FPS: "..fV end)
+    local xb=Instance.new("TextButton",top) xb.Size=UDim2.new(0,24,0,24) xb.Position=UDim2.new(1,-32,0,5) xb.BackgroundColor3=Color3.fromRGB(50,20,20) xb.Text="X" xb.TextColor3=Color3.fromRGB(255,100,100) xb.Font=Enum.Font.GothamBold xb.TextSize=12 xb.BorderSizePixel=0 Instance.new("UICorner",xb).CornerRadius=UDim.new(0,6)
+    
+    local tb=Instance.new("Frame",mf) tb.Size=UDim2.new(1,0,0,30) tb.Position=UDim2.new(0,0,0,35) tb.BackgroundTransparency=1
+    local tbl=Instance.new("UIListLayout",tb) tbl.FillDirection=Enum.FillDirection.Horizontal tbl.Padding=UDim.new(0,5) Instance.new("UIPadding",tb).PaddingLeft=UDim.new(0,10)
+    local pages={}
+    local function stab(n) for k,p in pairs(pages)do if not p._popped then p.f.Visible=false p.b.ImageTransparency=1 p.bL.TextColor3=Color3.fromRGB(150,150,160)end end local ap=pages[n] if ap and not ap._popped then ap.f.Visible=true ap.b.ImageTransparency=0 ap.bL.TextColor3=Color3.fromRGB(0,0,0)end end
+    
+    local function ctab(n)
+        local b=Instance.new("ImageButton",tb) b.Size=UDim2.new(0,80,0,24) b.BackgroundTransparency=1 b.Image=SKY b.ScaleType=Enum.ScaleType.Crop b.ImageTransparency=1 b.AutoButtonColor=false Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)
+        local bL=Instance.new("TextLabel",b) bL.Size=UDim2.new(1,0,1,0) bL.BackgroundTransparency=1 bL.Text=n bL.TextColor3=Color3.fromRGB(150,150,160) bL.Font=Enum.Font.GothamBold bL.TextSize=12 bL.ZIndex=2
+        local f=Instance.new("ScrollingFrame",mf) f.Size=UDim2.new(1,-20,1,-75) f.Position=UDim2.new(0,10,0,65) f.BackgroundTransparency=1 f.Visible=false f.BorderSizePixel=0 f.ScrollBarThickness=4 f.ScrollBarImageColor3=ACC f.AutomaticCanvasSize=Enum.AutomaticSize.Y f.CanvasSize=UDim2.new(0,0,0,0) Instance.new("UIListLayout",f).Padding=UDim.new(0,8)
+        pages[n]={b=b,bL=bL,f=f} b.MouseButton1Click:Connect(function()stab(n)end) return f 
+    end
+
+    local tE=ctab("Execute")
+    local ec=Instance.new("ImageLabel",tE) ec.Size=UDim2.new(1,0,0,250) ec.BackgroundTransparency=1 ec.BorderSizePixel=0 ec.Image="rbxthumb://type=Asset&id=110818169291942&w=420&h=420" ec.ScaleType=Enum.ScaleType.Crop ec.ClipsDescendants=true ec.LayoutOrder=1 Instance.new("UICorner",ec).CornerRadius=UDim.new(0,8) Instance.new("UIStroke",ec).Color=ACC
+    local tx=Instance.new("TextBox",ec) tx.Size=UDim2.new(1,-16,1,-50) tx.Position=UDim2.new(0,8,0,8) tx.BackgroundTransparency=1 tx.TextColor3=Color3.fromRGB(255,255,255) tx.TextStrokeTransparency=0.4 tx.TextStrokeColor3=Color3.fromRGB(0,0,0) tx.PlaceholderColor3=Color3.fromRGB(255,255,255) tx.PlaceholderText="Paste script here..." tx.MultiLine=true tx.ClearTextOnFocus=false tx.TextWrapped=true tx.TextScaled=false tx.TextSize=14 tx.Font=Enum.Font.Code tx.TextXAlignment=Enum.TextXAlignment.Left tx.TextYAlignment=Enum.TextYAlignment.Top tx.BorderSizePixel=0 tx.Text=rf(SF) or "" tx.FocusLost:Connect(function()wf(SF,tx.Text)end)
+    local br=Instance.new("Frame",ec) br.Size=UDim2.new(1,-16,0,30) br.Position=UDim2.new(0,8,1,-38) br.BackgroundTransparency=1
+    local bl=Instance.new("UIListLayout",br) bl.FillDirection=Enum.FillDirection.Horizontal bl.Padding=UDim.new(0,6)
+    local function mk(p,t,w,c1,c2) local b=Instance.new("TextButton",p) b.Size=UDim2.new(0,w,1,0) b.BackgroundColor3=c1 or ACC b.Text=t b.TextColor3=c2 or Color3.fromRGB(0,0,0) b.Font=Enum.Font.GothamBold b.TextSize=12 b.BorderSizePixel=0 Instance.new("UICorner",b).CornerRadius=UDim.new(0,6) return b end
+    local eb=mk(br,"Execute",110) local clb=mk(br,"Clear",60) local hlb=mk(br,"Hide Lua",75,Color3.fromRGB(40,40,45),Color3.fromRGB(255,255,255)) local htb=mk(br,"History",65,Color3.fromRGB(40,40,45),Color3.fromRGB(255,255,255))
+    
+    local history={} do local raw=rf(HF) if raw then local ok,d=pcall(function()return HS:JSONDecode(raw)end) if ok and type(d)=="table"then history=d end end end
+    local hF=Instance.new("ImageLabel",tE) hF.Size=UDim2.new(1,0,0,180) hF.BackgroundColor3=Color3.fromRGB(15,15,20) hF.BorderSizePixel=0 hF.LayoutOrder=2 hF.Visible=false hF.Image=CLOUDS hF.ScaleType=Enum.ScaleType.Crop hF.ClipsDescendants=true hF.ImageColor3=Color3.fromRGB(150,200,255) Instance.new("UICorner",hF).CornerRadius=UDim.new(0,8) Instance.new("UIStroke",hF).Color=ACC
+    local hT=Instance.new("TextLabel",hF) hT.Size=UDim2.new(1,-70,0,26) hT.Position=UDim2.new(0,8,0,4) hT.BackgroundTransparency=1 hT.Text="history" hT.TextColor3=Color3.fromRGB(255,255,255) hT.TextStrokeTransparency=0.5 hT.TextStrokeColor3=Color3.fromRGB(0,0,0) hT.Font=Enum.Font.GothamBold hT.TextSize=12 hT.TextXAlignment=Enum.TextXAlignment.Left
+    local hC=Instance.new("TextButton",hF) hC.Size=UDim2.new(0,56,0,20) hC.Position=UDim2.new(1,-64,0,6) hC.BackgroundColor3=Color3.fromRGB(50,25,25) hC.BorderSizePixel=0 hC.Text="clear" hC.TextColor3=Color3.fromRGB(255,180,180) hC.Font=Enum.Font.GothamBold hC.TextSize=11 Instance.new("UICorner",hC).CornerRadius=UDim.new(0,5)
+    local hS=Instance.new("ScrollingFrame",hF) hS.Size=UDim2.new(1,-16,1,-34) hS.Position=UDim2.new(0,8,0,30) hS.BackgroundTransparency=1 hS.BorderSizePixel=0 hS.ScrollBarThickness=4 hS.ScrollBarImageColor3=ACC hS.AutomaticCanvasSize=Enum.AutomaticSize.Y hS.CanvasSize=UDim2.new(0,0,0,0) Instance.new("UIListLayout",hS).Padding=UDim.new(0,4)
+    local function rH()
+        for _,c in ipairs(hS:GetChildren())do if c:IsA("TextButton")then c:Destroy()end end
+        for i,e in ipairs(history)do
+            local r=Instance.new("TextButton",hS) r.Size=UDim2.new(1,-6,0,30) r.BackgroundColor3=Color3.fromRGB(15,20,30) r.BackgroundTransparency=0.2 r.BorderSizePixel=0 r.Text="" r.AutoButtonColor=false Instance.new("UICorner",r).CornerRadius=UDim.new(0,5)
+            local ix=Instance.new("TextLabel",r) ix.Size=UDim2.new(0,24,1,0) ix.Position=UDim2.new(0,4,0,0) ix.BackgroundTransparency=1 ix.Text=tostring(i) ix.TextColor3=ACC ix.Font=Enum.Font.Code ix.TextSize=11 ix.TextXAlignment=Enum.TextXAlignment.Left
+            local pv=Instance.new("TextLabel",r) pv.Size=UDim2.new(1,-84,1,0) pv.Position=UDim2.new(0,28,0,0) pv.BackgroundTransparency=1 local s=(e.src or ""):gsub("\n"," "):gsub("%s+"," ") if #s>60 then s=s:sub(1,60).."..."end pv.Text=s pv.TextColor3=Color3.fromRGB(255,255,255) pv.Font=Enum.Font.Code pv.TextSize=11 pv.TextXAlignment=Enum.TextXAlignment.Left pv.TextTruncate=Enum.TextTruncate.AtEnd
+            local rb=Instance.new("TextButton",r) rb.Size=UDim2.new(0,48,1,-8) rb.Position=UDim2.new(1,-52,0,4) rb.BackgroundColor3=ACC rb.BorderSizePixel=0 rb.Text="load" rb.TextColor3=Color3.fromRGB(0,0,0) rb.Font=Enum.Font.GothamBold rb.TextSize=10 Instance.new("UICorner",rb).CornerRadius=UDim.new(0,4) rb.MouseButton1Click:Connect(function()tx.Text=e.src or ""end)
+        end 
+    end
+    local function pushH(s) if not s or #s<3 then return end if history[1] and history[1].src==s then return end table.insert(history,1,{src=s,t=os.time()}) while #history>10 do table.remove(history)end wf(HF,HS:JSONEncode(history)) rH() end
+    hC.MouseButton1Click:Connect(function()history={}wf(HF,"[]")rH()end) rH()
+    htb.MouseButton1Click:Connect(function() hF.Visible=not hF.Visible htb.Text=hF.Visible and "Hide" or "History" end)
+    eb.MouseButton1Click:Connect(function()wf(SF,tx.Text)pushH(tx.Text)local c=tx.Text if c~=""then local f,e=loadstring(c)if f then pcall(f)else warn(e)end end end)
+    clb.MouseButton1Click:Connect(function()tx.Text=""wf(SF,"")end)
+    hlb.MouseButton1Click:Connect(function()if tx.TextTransparency==0 then tx.TextTransparency=1 hlb.Text="Show Lua"else tx.TextTransparency=0 hlb.Text="Hide Lua"end end)
+
+    local tS=ctab("Scripts")
+    local function mp(n,u)
+        local b=Instance.new("ImageButton",tS) b.Size=UDim2.new(1,0,0,34) b.BackgroundTransparency=1 b.Image=SKY b.ScaleType=Enum.ScaleType.Crop b.AutoButtonColor=false Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)
+        local l=Instance.new("TextLabel",b) l.Size=UDim2.new(1,-20,1,0) l.Position=UDim2.new(0,10,0,0) l.BackgroundTransparency=1 l.Text=n l.TextColor3=Color3.fromRGB(255,255,255) l.Font=Enum.Font.Gotham l.TextSize=12 l.TextXAlignment=Enum.TextXAlignment.Left l.ZIndex=2
+        b.MouseButton1Click:Connect(function()pcall(function()loadstring(u)()end)end)
+    end
+    mp("Fly V3",[[loadstring(game:HttpGet("https://pastebin.com/raw/2QpzZbGE"))()]])
+    mp("Fling GUI",[[loadstring(game:HttpGet("https://pastebin.com/raw/BarM3hiZ"))()]])
+    mp("Infinite Yield",[[loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Infinity-Yield-94242"))()]])
+    mp("Anti-Fling",[[loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-anti-fling-script-241540"))()]])
+    mp("kill gui rocket",[[loadstring(game:HttpGet("https://pastebin.com/raw/iSWSmWxw"))()]])
+
+    local tU=ctab("Utility")
+    local function mu(n,fn)
+        local b=Instance.new("ImageButton",tU) b.Size=UDim2.new(1,0,0,34) b.BackgroundTransparency=1 b.Image=SKY b.ScaleType=Enum.ScaleType.Crop b.AutoButtonColor=false Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)
+        local l=Instance.new("TextLabel",b) l.Size=UDim2.new(1,-20,1,0) l.Position=UDim2.new(0,10,0,0) l.BackgroundTransparency=1 l.Text=n l.TextColor3=Color3.fromRGB(255,255,255) l.Font=Enum.Font.GothamBold l.TextSize=12 l.TextXAlignment=Enum.TextXAlignment.Left l.ZIndex=2
+        b.MouseButton1Click:Connect(fn) return b
+    end
+
+    mu("Bring V1",function()pcall(function()local f=loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-Bring-Parts-V1-69618"))if f then f()task.spawn(function()task.wait(.1)for _,c in ipairs({G,C})do for _,o in ipairs(c:GetDescendants())do if o:IsA("TextLabel")or o:IsA("TextButton")then if o.Text:lower():find("bring")or o.Text:lower():find("tenge")then o.Text="Bring Parts"end end end end end)end end)end)
+    
+    local fOn=false 
+    mu("Fullbright Toggle",function()if not fOn then LT.Ambient=Color3.fromRGB(255,255,255)LT.OutdoorAmbient=Color3.fromRGB(255,255,255)LT.Brightness=3 LT.FogEnd=1e6 LT.GlobalShadows=false fOn=true else LT.Ambient=Color3.fromRGB(70,70,70)LT.OutdoorAmbient=Color3.fromRGB(70,70,70)LT.Brightness=1 LT.FogEnd=1000 LT.GlobalShadows=true fOn=false end end)
+
+    mu("Backspace Drop",function()
+        pcall(function()
+            loadstring(game:HttpGet("https://pastebin.com/raw/6M1QqqDB"))()
+        end)
+    end)
+
+    mu("Anti-Void",function()
+        pcall(function()
+            loadstring(game:HttpGet("https://pastebin.com/raw/c7SeE7rA"))()
+        end)
+    end)
+
+    mu("No Cooldown", function()
+        pcall(function()
+            loadstring(game:HttpGet("https://pastebin.com/raw/FzDrH4ZS"))()
+        end)
+    end)
+
+    local tP=ctab("Players")
+    local psc=Instance.new("ScrollingFrame",tP) psc.Size=UDim2.new(1,0,1,0) psc.BackgroundTransparency=1 psc.BorderSizePixel=0 psc.ScrollBarThickness=4 psc.ScrollBarImageColor3=ACC psc.AutomaticCanvasSize=Enum.AutomaticSize.Y psc.CanvasSize=UDim2.new(0,0,0,0) Instance.new("UIListLayout",psc).Padding=UDim.new(0,8)
+    
+    local function rpl()
+        for _,c in ipairs(psc:GetChildren())do if c:IsA("TextButton") or c:IsA("ImageButton") then c:Destroy()end end
+        local pl=P:GetPlayers() table.sort(pl,function(a,b)return a.Name:lower()<b.Name:lower()end)
+        for _,p in ipairs(pl)do if p~=L then
+            local r=Instance.new("ImageButton",psc) 
+            r.Name=p.Name 
+            r.Size=UDim2.new(1,0,0,36) 
+            r.BackgroundColor3=Color3.fromRGB(15,15,20) 
+            r.BackgroundTransparency=0.3 
+            r.Image=SKY 
+            r.ScaleType=Enum.ScaleType.Crop 
+            r.ImageTransparency=0.2
+            r.BorderSizePixel=0 
+            r.AutoButtonColor=false 
+            Instance.new("UICorner",r).CornerRadius=UDim.new(0,6) 
+            Instance.new("UIPadding",r).PaddingLeft=UDim.new(0,10)
+            
+            local nm=Instance.new("TextLabel",r) 
+            nm.Size=UDim2.new(1,-130,1,0) 
+            nm.Position=UDim2.new(0,10,0,0) 
+            nm.BackgroundTransparency=1 
+            nm.Text=p.Name 
+            nm.TextColor3=Color3.fromRGB(255,255,255) 
+            nm.Font=Enum.Font.GothamBold 
+            nm.TextSize=13 
+            nm.TextXAlignment=Enum.TextXAlignment.Left 
+            nm.TextTruncate=Enum.TextTruncate.AtEnd 
+            nm.ZIndex=2
+            nm.TextStrokeTransparency=0.5
+            nm.TextStrokeColor3=Color3.fromRGB(0,0,0)
+
+            local bt=Instance.new("ImageButton",r) 
+            bt.Size=UDim2.new(0,40,0,24) 
+            bt.Position=UDim2.new(1,-95,.5,-12) 
+            bt.BackgroundTransparency=1 
+            bt.Image=SKY 
+            bt.ScaleType=Enum.ScaleType.Crop 
+            bt.AutoButtonColor=false 
+            Instance.new("UICorner",bt).CornerRadius=UDim.new(0,4) 
+            bt.ZIndex=2
+            
+            local btL=Instance.new("TextLabel",bt) 
+            btL.Size=UDim2.new(1,0,1,0) 
+            btL.BackgroundTransparency=1 
+            btL.Text="TP" 
+            btL.TextColor3=Color3.fromRGB(255,255,255) 
+            btL.Font=Enum.Font.GothamBold 
+            btL.TextSize=11 
+            btL.ZIndex=3
+            
+            bt.MouseButton1Click:Connect(function()
+                if p.Character and p.Character:FindFirstChild("HumanoidRootPart")and L.Character and L.Character:FindFirstChild("HumanoidRootPart")then 
+                    L.Character.HumanoidRootPart.CFrame=p.Character.HumanoidRootPart.CFrame*CFrame.new(0,0,3)
+                end 
+            end)
+            
+            local bc=Instance.new("ImageButton",r) 
+            bc.Size=UDim2.new(0,40,0,24) 
+            bc.Position=UDim2.new(1,-50,.5,-12) 
+            bc.BackgroundTransparency=1 
+            bc.Image=SKY 
+            bc.ScaleType=Enum.ScaleType.Crop 
+            bc.AutoButtonColor=false 
+            Instance.new("UICorner",bc).CornerRadius=UDim.new(0,4) 
+            bc.ZIndex=2
+            
+            local bcL=Instance.new("TextLabel",bc) 
+            bcL.Size=UDim2.new(1,0,1,0) 
+            bcL.BackgroundTransparency=1 
+            bcL.Text="Copy" 
+            bcL.TextColor3=Color3.fromRGB(255,255,255) 
+            bcL.Font=Enum.Font.GothamBold 
+            bcL.TextSize=11 
+            bcL.ZIndex=3
+            
+            bc.MouseButton1Click:Connect(function()
+                pcall(function() setclipboard(p.Name) end)
+            end)
+        end end 
+    end
+    rpl() P.PlayerAdded:Connect(function()task.wait(.5)rpl()end) P.PlayerRemoving:Connect(function()task.wait(.5)rpl()end)
+
+    local sp=mf.Position local ob=Instance.new("ImageButton",sg) ob.Size=UDim2.new(0,130,0,40) ob.Position=UDim2.new(0,15,0,120) ob.BackgroundTransparency=1 ob.Image="rbxthumb://type=Asset&id=15771263462&w=420&h=420" ob.ScaleType=Enum.ScaleType.Fit ob.AutoButtonColor=false ob.Visible=false ob.Active=true ob.Draggable=true Instance.new("UICorner",ob).CornerRadius=UDim.new(1,0)
+    local ti=TweenInfo.new(.3,Enum.EasingStyle.Quad,Enum.EasingDirection.Out)
+    xb.MouseButton1Click:Connect(function()wf(SF,tx.Text)sp=mf.Position local cp=UDim2.new(sp.X.Scale,sp.X.Offset+325,sp.Y.Scale,sp.Y.Offset+160)local t=T:Create(mf,ti,{Size=UDim2.new(0,0,0,0),Position=cp,BackgroundTransparency=1})t:Play()t.Completed:Connect(function()mf.Visible=false ob.Size=UDim2.new(0,0,0,0)ob.Visible=true T:Create(ob,TweenInfo.new(.25,Enum.EasingStyle.Back),{Size=UDim2.new(0,130,0,40)}):Play()end)end)
+    ob.MouseButton1Click:Connect(function()local ht=T:Create(ob,TweenInfo.new(.15),{Size=UDim2.new(0,0,0,0)})ht:Play()ht.Completed:Connect(function()ob.Visible=false ob.Size=UDim2.new(0,130,0,40)local cp=UDim2.new(sp.X.Scale,sp.X.Offset+325,sp.Y.Scale,sp.Y.Offset+160)mf.Size=UDim2.new(0,0,0,0)mf.Position=cp mf.BackgroundTransparency=0 mf.Visible=true T:Create(mf,ti,{Size=UDim2.new(0,650,0,320),Position=sp,BackgroundTransparency=0}):Play()end)end)
+    stab("Execute")
+end
+
+loadHub()
